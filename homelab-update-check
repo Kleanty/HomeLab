@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Weekly: finds out which apps (Compose stacks) have newer images and tells you once. It only DOWNLOADS images; it never
+# restarts or changes an app. Update one with: sudo bash /srv/homelab/tools/app-update.sh <stack>
+set -uo pipefail
+BASE=/srv/homelab
+STATE=/var/lib/homelab-installer/updates-available
+HL_LANG="$(head -c 2 /etc/homelab-installer/lang 2>/dev/null || true)"; case "$HL_LANG" in tr|en) ;; *) HL_LANG=en ;; esac
+T() { if [[ "$HL_LANG" == tr ]]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
+command -v docker >/dev/null || exit 0
+getent hosts registry-1.docker.io >/dev/null 2>&1 || exit 0     # offline: try again next week
+
+NEW=()
+for D in "$BASE"/compose/*/; do
+  FILE="$D/compose.yaml"; [[ -f "$FILE" ]] || continue
+  N="$(basename "$D")"
+  DC=(docker compose -f "$FILE" --project-directory "$D")
+  mapfile -t RUNNING < <("${DC[@]}" ps -q 2>/dev/null)
+  (( ${#RUNNING[@]} )) || continue                               # only apps that are running
+  "${DC[@]}" pull -q --ignore-buildable >/dev/null 2>&1 || "${DC[@]}" pull -q >/dev/null 2>&1 || true
+  for C in "${RUNNING[@]}"; do
+    REF="$(docker inspect -f '{{.Config.Image}}' "$C" 2>/dev/null)"; HAVE="$(docker inspect -f '{{.Image}}' "$C" 2>/dev/null)"
+    LATEST="$(docker image inspect -f '{{.Id}}' "$REF" 2>/dev/null)"
+    if [[ -n "$REF" && -n "$LATEST" && "$HAVE" != "$LATEST" ]]; then NEW+=("$N"); break; fi
+  done
+done
+
+mkdir -p "$(dirname "$STATE")"
+OLD="$(cat "$STATE" 2>/dev/null || true)"
+CUR="$(printf '%s\n' "${NEW[@]}" | sort -u | sed '/^$/d')"
+printf '%s\n' "$CUR" | sed '/^$/d' > "$STATE"
+# tell only about apps that were not already reported
+FRESH="$(comm -13 <(printf '%s\n' "$OLD" | sort -u) <(printf '%s\n' "$CUR") | sed '/^$/d' | paste -sd, - | sed 's/,/, /g')"
+if [[ -n "$FRESH" && -x /usr/local/sbin/homelab-notify ]]; then
+  /usr/local/sbin/homelab-notify "HomeLab" "$(T "Güncelleme var: $FRESH. Güncellemek için: sudo bash /srv/homelab/tools/app-update.sh <ad>" "Update available: $FRESH. To update: sudo bash /srv/homelab/tools/app-update.sh <name>")" 2 arrow_up || true
+fi
+exit 0

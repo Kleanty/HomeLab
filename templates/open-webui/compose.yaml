@@ -1,0 +1,16 @@
+# Chat interface for the Ollama of the "ai" stack (start that stack first: it creates the ai_default network).
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports: ["0.0.0.0:3010:8080"]
+    environment:
+      TZ: ${TZ}
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - ${APPDATA}/open-webui:/app/backend/data
+    networks: [ai_default]
+networks:
+  ai_default:
+    external: true

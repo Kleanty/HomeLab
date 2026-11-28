@@ -1,0 +1,87 @@
+[
+ {
+  "id": "system",
+  "title": "System",
+  "icon": "📊",
+  "desc": "CPU, GPU, memory and network charts.",
+  "widgets": [
+   {
+    "type": "chart",
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 3,
+    "options": {
+     "metrics": [
+      "cpu"
+     ]
+    }
+   },
+   {
+    "type": "chart",
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 3,
+    "options": {
+     "metrics": [
+      "cputemp"
+     ]
+    }
+   },
+   {
+    "type": "meters",
+    "x": 0,
+    "y": 3,
+    "w": 6,
+    "h": 3
+   },
+   {
+    "type": "chart",
+    "x": 6,
+    "y": 3,
+    "w": 6,
+    "h": 3,
+    "options": {
+     "metrics": [
+      "down",
+      "up"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "procs",
+  "title": "Processes",
+  "icon": "⚙️",
+  "desc": "Heaviest apps, end one instance or all.",
+  "widgets": [
+   {
+    "type": "processes",
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 6
+   }
+  ]
+ },
+ {
+  "id": "deck",
+  "title": "Shortcuts",
+  "icon": "🎛️",
+  "desc": "Stream Deck–style keys.",
+  "widgets": [
+   {
+    "type": "shortcuts",
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 6,
+    "options": {
+     "columns": 4
+    }
+   }
+  ]
+ }
+]

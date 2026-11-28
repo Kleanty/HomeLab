@@ -1,0 +1,7 @@
+# id|port|approx RAM (MB)|Türkçe|English   (add-app.sh --list prints this; a new app = one line here + templates/<id>/compose.yaml)
+jellyfin|8096|500|Medya sunucusu (film, müzik)|Media server (movies, music)
+vaultwarden|8222|60|Parola yöneticisi (Bitwarden uyumlu; HTTPS için https.sh 8222)|Password manager (Bitwarden compatible; use https.sh 8222 for HTTPS)
+nextcloud|8082|700|Dosya, takvim ve kişiler (kendi bulutun)|Files, calendar and contacts (your own cloud)
+open-webui|3010|600|Yapay zekâ sohbet arayüzü (önce ai yığınını başlat)|AI chat interface (start the ai stack first)
+paperless-ngx|8010|900|Belge arşivi ve OCR|Document archive with OCR
+immich|2283|2500|Fotoğraf yedekleme (Google Photos benzeri)|Photo backup (like Google Photos)

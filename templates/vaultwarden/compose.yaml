@@ -1,0 +1,14 @@
+# Password manager. Browsers only allow its web vault over HTTPS or on localhost, so reach it through Tailscale HTTPS:
+#   sudo bash /srv/homelab/tools/https.sh 8222
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports: ["127.0.0.1:8222:80"]
+    environment:
+      TZ: ${TZ}
+      # Set to false (and restart) once your own account exists.
+      SIGNUPS_ALLOWED: "true"
+    volumes:
+      - ${APPDATA}/vaultwarden:/data

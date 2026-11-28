@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Weekly: scans the images of the running apps with Trivy (itself run as a container) and tells you, once per change,
+# about HIGH/CRITICAL security findings that HAVE a fix. Findings without a fix are ignored: you cannot act on them.
+# The fix is to update the app: sudo bash /srv/homelab/tools/app-update.sh <app>
+set -uo pipefail
+STATE=/var/lib/homelab-installer/image-scan.txt
+HL_LANG="$(head -c 2 /etc/homelab-installer/lang 2>/dev/null || true)"; case "$HL_LANG" in tr|en) ;; *) HL_LANG=en ;; esac
+T() { if [[ "$HL_LANG" == tr ]]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
+command -v docker >/dev/null || exit 0
+getent hosts registry-1.docker.io >/dev/null 2>&1 || exit 0     # offline: try again next week
+
+LINES=(); CRIT=0
+while read -r NAME IMAGE; do
+  [[ -n "$NAME" && "$IMAGE" != aquasec/trivy* ]] || continue
+  # Trivy reads the image through the Docker socket (read-only) and keeps its vulnerability database in a volume.
+  OUT="$(docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro -v homelab-trivy-cache:/root/.cache \
+    aquasec/trivy:latest image --quiet --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --format json "$IMAGE" 2>/dev/null)" || continue
+  R="$(printf '%s' "$OUT" | python3 -c '
+import json, sys
+try: d = json.load(sys.stdin)
+except Exception: sys.exit(1)
+c = h = 0
+for r in d.get("Results") or []:
+    for v in r.get("Vulnerabilities") or []:
+        if v.get("Severity") == "CRITICAL": c += 1
+        elif v.get("Severity") == "HIGH": h += 1
+print(c, h)')" || continue
+  read -r C H <<<"$R"
+  (( C + H > 0 )) || continue
+  LINES+=("$NAME: $C critical, $H high"); CRIT=$((CRIT + C))
+done < <(docker ps --format '{{.Names}} {{.Image}}' 2>/dev/null)
+
+mkdir -p "$(dirname "$STATE")"
+OLD="$(cat "$STATE" 2>/dev/null || true)"
+printf '%s\n' "${LINES[@]}" | sed '/^$/d' > "$STATE"
+if [[ -s "$STATE" && "$(cat "$STATE")" != "$OLD" && -x /usr/local/sbin/homelab-notify ]]; then
+  PRIO=3; (( CRIT > 0 )) && PRIO=4
+  /usr/local/sbin/homelab-notify "HomeLab" "$(T "Güvenlik açığı (düzeltmesi var): $(paste -sd';' "$STATE"). Uygulamayı güncelle: app-update.sh <ad>" "Security issues with a fix: $(paste -sd';' "$STATE"). Update the app: app-update.sh <name>")" "$PRIO" warning || true
+fi
+exit 0

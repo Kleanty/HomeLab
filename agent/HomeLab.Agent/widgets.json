@@ -1,0 +1,812 @@
+[
+ {
+  "type": "clock",
+  "category": "Time",
+  "name": "Clock",
+  "icon": "🕒",
+  "desc": "Big clock and date; optional status line and current weather.",
+  "w": 6,
+  "h": 4,
+  "minW": 2,
+  "minH": 1,
+  "options": [
+   {
+    "key": "status",
+    "label": "Status line (PC, battery)",
+    "type": "bool",
+    "default": true
+   },
+   {
+    "key": "weather",
+    "label": "Current weather",
+    "type": "bool",
+    "default": true
+   },
+   {
+    "key": "date",
+    "label": "Date",
+    "type": "bool",
+    "default": true
+   }
+  ]
+ },
+ {
+  "type": "weather",
+  "category": "Weather & sky",
+  "name": "Weather",
+  "icon": "⛅",
+  "desc": "Current conditions for the configured location.",
+  "w": 4,
+  "h": 2,
+  "minW": 2,
+  "minH": 1,
+  "options": []
+ },
+ {
+  "type": "forecast",
+  "category": "Weather & sky",
+  "name": "Forecast",
+  "icon": "🌦️",
+  "desc": "Hourly or daily forecast.",
+  "w": 6,
+  "h": 3,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "mode",
+    "label": "Range",
+    "type": "select",
+    "default": "hourly",
+    "choices": [
+     [
+      "hourly",
+      "Next 12 hours"
+     ],
+     [
+      "daily",
+      "Next 7 days"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "category": "Computer",
+  "name": "Metric tile",
+  "icon": "📈",
+  "desc": "One live value with a sparkline.",
+  "w": 3,
+  "h": 2,
+  "minW": 2,
+  "minH": 1,
+  "options": [
+   {
+    "key": "metric",
+    "label": "Metric",
+    "type": "select",
+    "default": "cpu",
+    "choices": [
+     [
+      "cpu",
+      "CPU load"
+     ],
+     [
+      "gpu",
+      "GPU load"
+     ],
+     [
+      "ram",
+      "RAM used"
+     ],
+     [
+      "vram",
+      "VRAM used"
+     ],
+     [
+      "net",
+      "Network"
+     ],
+     [
+      "ping",
+      "Ping"
+     ],
+     [
+      "gputemp",
+      "GPU temperature"
+     ],
+     [
+      "hotspot",
+      "GPU hot spot"
+     ],
+     [
+      "gpupower",
+      "GPU power"
+     ],
+     [
+      "gpuclock",
+      "GPU clock"
+     ],
+     [
+      "cputemp",
+      "CPU temperature"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "type": "chart",
+  "category": "Computer",
+  "name": "Chart",
+  "icon": "📊",
+  "desc": "90-second history chart.",
+  "w": 6,
+  "h": 3,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "metrics",
+    "label": "Series",
+    "type": "multi",
+    "default": [
+     "cpu"
+    ],
+    "choices": [
+     [
+      "cpu",
+      "CPU"
+     ],
+     [
+      "gpu",
+      "GPU"
+     ],
+     [
+      "ram",
+      "RAM"
+     ],
+     [
+      "vram",
+      "VRAM"
+     ],
+     [
+      "gputemp",
+      "GPU temperature"
+     ],
+     [
+      "hotspot",
+      "GPU hot spot"
+     ],
+     [
+      "gpupower",
+      "GPU power"
+     ],
+     [
+      "cputemp",
+      "CPU temperature"
+     ],
+     [
+      "down",
+      "Download"
+     ],
+     [
+      "up",
+      "Upload"
+     ],
+     [
+      "ping",
+      "Ping"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "type": "meters",
+  "category": "Computer",
+  "name": "Memory & disks",
+  "icon": "💾",
+  "desc": "RAM, VRAM and disk usage bars, uptime.",
+  "w": 6,
+  "h": 3,
+  "minW": 3,
+  "minH": 2,
+  "options": []
+ },
+ {
+  "type": "gpu",
+  "category": "Computer",
+  "name": "GPU details",
+  "icon": "🎮",
+  "desc": "One graphics card in depth: load, VRAM, temperatures, power, clocks, fan and driver. NVIDIA, AMD and Intel.",
+  "w": 4,
+  "h": 4,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "adapter",
+    "label": "GPU",
+    "type": "select",
+    "default": "0",
+    "choices": [
+     [
+      "0",
+      "Main GPU"
+     ],
+     [
+      "1",
+      "Second GPU (e.g. integrated)"
+     ],
+     [
+      "2",
+      "Third GPU"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "type": "processes",
+  "category": "Computer",
+  "name": "Processes",
+  "icon": "⚙️",
+  "desc": "Heaviest apps; tap one to end an instance or all of them.",
+  "w": 12,
+  "h": 6,
+  "minW": 4,
+  "minH": 3,
+  "options": [
+   {
+    "key": "allowKill",
+    "label": "Allow ending processes from the phone",
+    "type": "bool",
+    "default": true
+   }
+  ]
+ },
+ {
+  "type": "shortcuts",
+  "category": "Computer",
+  "name": "Shortcut grid",
+  "icon": "🎛️",
+  "desc": "Keys that run commands on the PC.",
+  "w": 12,
+  "h": 6,
+  "minW": 2,
+  "minH": 1,
+  "options": [
+   {
+    "key": "columns",
+    "label": "Columns",
+    "type": "number",
+    "default": 4,
+    "min": 1,
+    "max": 8
+   },
+   {
+    "key": "ids",
+    "label": "Shortcuts (none selected = all)",
+    "type": "shortcuts",
+    "default": []
+   }
+  ]
+ },
+ {
+  "type": "button",
+  "category": "Computer",
+  "name": "Big button",
+  "icon": "🔘",
+  "desc": "One shortcut as a large key.",
+  "w": 3,
+  "h": 2,
+  "minW": 1,
+  "minH": 1,
+  "options": [
+   {
+    "key": "id",
+    "label": "Shortcut",
+    "type": "shortcut",
+    "default": ""
+   },
+   {
+    "key": "cover",
+    "label": "Fill the button with the shortcut's uploaded picture",
+    "type": "bool",
+    "default": false
+   },
+   {
+    "key": "showLabel",
+    "label": "Show the label",
+    "type": "bool",
+    "default": true
+   }
+  ]
+ },
+ {
+  "type": "docker",
+  "category": "Computer",
+  "name": "Docker",
+  "icon": "🐳",
+  "desc": "Docker or Podman containers with their state, CPU and memory; tap one to start, stop or restart it (if allowed).",
+  "w": 4,
+  "h": 4,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "text",
+    "default": "Docker"
+   },
+   {
+    "key": "filter",
+    "label": "Only containers whose name or Compose project contains",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "stopped",
+    "label": "Show stopped containers",
+    "type": "bool",
+    "default": true
+   },
+   {
+    "key": "control",
+    "label": "Allow start / stop / restart from the phone",
+    "type": "bool",
+    "default": false
+   }
+  ]
+ },
+ {
+  "type": "command",
+  "category": "Computer",
+  "name": "Command",
+  "icon": "💻",
+  "desc": "Runs a command on the computer every N seconds and shows its output (PowerShell on Windows, bash on Linux, zsh on macOS).",
+  "w": 4,
+  "h": 2,
+  "minW": 2,
+  "minH": 1,
+  "options": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "text",
+    "default": "Command"
+   },
+   {
+    "key": "command",
+    "label": "Command (runs on the computer)",
+    "type": "textarea",
+    "default": "Get-Date -Format HH:mm:ss"
+   },
+   {
+    "key": "commandUnix",
+    "label": "Command on Linux / macOS (empty = the same)",
+    "type": "textarea",
+    "default": ""
+   },
+   {
+    "key": "interval",
+    "label": "Every (seconds)",
+    "type": "number",
+    "default": 30,
+    "min": 5,
+    "max": 86400
+   }
+  ]
+ },
+ {
+  "type": "html",
+  "category": "Web & data",
+  "name": "Custom HTML",
+  "icon": "🧩",
+  "desc": "Your own HTML, CSS and JavaScript in a sandbox, fed with the PC's data through window.homelab.",
+  "w": 3,
+  "h": 2,
+  "minW": 1,
+  "minH": 1,
+  "options": [
+   {
+    "key": "html",
+    "label": "HTML (with <style> and <script>; homelab.on('state', fn) gets the data)",
+    "type": "textarea",
+    "default": "<style>\n  body { display: grid; place-items: center; }\n  .v { font-size: 34vh; font-weight: 700; color: #2dd4bf; text-align: center; }\n  .l { font-size: 9vh; color: #8a94a3; letter-spacing: .1em; text-align: center; }\n</style>\n<div><div class=\"v\" id=\"v\">–</div><div class=\"l\">CPU</div></div>\n<script>\n  // homelab.on('state' | 'push' | 'weather' | 'work' | 'quotas', fn); homelab.run('shortcut-id'); homelab.goto('page')\n  homelab.on('state', (s) => { v.textContent = s.pc && s.pc.cpu != null ? Math.round(s.pc.cpu) + '%' : '–'; });\n</script>"
+   },
+   {
+    "key": "transparent",
+    "label": "No card background",
+    "type": "bool",
+    "default": false
+   }
+  ]
+ },
+ {
+  "type": "note",
+  "category": "Personal",
+  "name": "Note",
+  "icon": "📝",
+  "desc": "A sticky note.",
+  "w": 4,
+  "h": 3,
+  "minW": 2,
+  "minH": 1,
+  "options": [
+   {
+    "key": "text",
+    "label": "Text",
+    "type": "textarea",
+    "default": "Write something here…"
+   },
+   {
+    "key": "color",
+    "label": "Colour",
+    "type": "color",
+    "default": "#fbbf24"
+   }
+  ]
+ },
+ {
+  "type": "checklist",
+  "category": "Personal",
+  "name": "Checklist",
+  "icon": "✅",
+  "desc": "Tick things off; optionally starts fresh every day.",
+  "w": 4,
+  "h": 4,
+  "minW": 2,
+  "minH": 2,
+  "options": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "text",
+    "default": "Today"
+   },
+   {
+    "key": "items",
+    "label": "Items (one per line)",
+    "type": "lines",
+    "default": [
+     "Water the plants",
+     "Stretch",
+     "Inbox zero"
+    ]
+   },
+   {
+    "key": "daily",
+    "label": "Untick everything every day",
+    "type": "bool",
+    "default": true
+   }
+  ]
+ },
+ {
+  "type": "label",
+  "category": "Personal",
+  "name": "Title",
+  "icon": "🔤",
+  "desc": "A text heading.",
+  "w": 6,
+  "h": 1,
+  "minW": 1,
+  "minH": 1,
+  "options": [
+   {
+    "key": "text",
+    "label": "Text",
+    "type": "text",
+    "default": "Heading"
+   }
+  ]
+ },
+ {
+  "type": "battery",
+  "category": "Personal",
+  "name": "Phone battery",
+  "icon": "🔋",
+  "desc": "Battery level, charging state and temperature of the panel phone.",
+  "w": 2,
+  "h": 3,
+  "minW": 2,
+  "minH": 2,
+  "options": []
+ },
+ {
+  "type": "ha",
+  "category": "Web & data",
+  "name": "Home Assistant",
+  "icon": "🏠",
+  "desc": "Lights, switches, sensors, locks, covers, scenes… from Home Assistant (set up in Settings › General); tap to switch.",
+  "w": 6,
+  "h": 3,
+  "minW": 2,
+  "minH": 2,
+  "options": [
+   {
+    "key": "title",
+    "label": "Title (empty = none)",
+    "type": "text",
+    "default": "Home"
+   },
+   {
+    "key": "items",
+    "label": "Entities",
+    "type": "ha-items",
+    "default": []
+   },
+   {
+    "key": "control",
+    "label": "Allow switching from the phone (default for entities that do not set their own)",
+    "type": "bool",
+    "default": true
+   }
+  ]
+ },
+ {
+  "type": "push",
+  "category": "Web & data",
+  "name": "Pushed value",
+  "icon": "📡",
+  "desc": "Shows data sent to the agent with POST /api/push/<key> (scripts, CI, Home Assistant…).",
+  "w": 3,
+  "h": 2,
+  "minW": 1,
+  "minH": 1,
+  "options": [
+   {
+    "key": "key",
+    "label": "Key (POST /api/push/<key>)",
+    "type": "text",
+    "default": "my-value"
+   },
+   {
+    "key": "title",
+    "label": "Title (empty = from the data)",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "style",
+    "label": "Style",
+    "type": "select",
+    "default": "auto",
+    "choices": [
+     [
+      "auto",
+      "Automatic"
+     ],
+     [
+      "big",
+      "Big value"
+     ],
+     [
+      "gauge",
+      "Gauge"
+     ],
+     [
+      "list",
+      "List"
+     ]
+    ]
+   },
+   {
+    "key": "unit",
+    "label": "Unit",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "min",
+    "label": "Gauge minimum",
+    "type": "number",
+    "default": 0
+   },
+   {
+    "key": "max",
+    "label": "Gauge maximum",
+    "type": "number",
+    "default": 100
+   }
+  ]
+ },
+ {
+  "type": "inbox",
+  "category": "Web & data",
+  "name": "Notifications",
+  "icon": "📬",
+  "desc": "The latest messages sent with POST /api/notify.",
+  "w": 4,
+  "h": 3,
+  "minW": 2,
+  "minH": 2,
+  "options": []
+ },
+ {
+  "type": "image",
+  "category": "Web & data",
+  "name": "Image",
+  "icon": "🖼️",
+  "desc": "A picture or webcam snapshot from a URL, optionally refreshed.",
+  "w": 4,
+  "h": 3,
+  "minW": 1,
+  "minH": 1,
+  "options": [
+   {
+    "key": "url",
+    "label": "Image address (https://…)",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "minutes",
+    "label": "Reload every (minutes, 0 = never)",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 1440
+   },
+   {
+    "key": "fit",
+    "label": "Fit",
+    "type": "select",
+    "default": "cover",
+    "choices": [
+     [
+      "cover",
+      "Fill"
+     ],
+     [
+      "contain",
+      "Whole image"
+     ]
+    ]
+   },
+   {
+    "key": "caption",
+    "label": "Caption",
+    "type": "text",
+    "default": ""
+   }
+  ]
+ },
+ {
+  "type": "camera",
+  "category": "Web & data",
+  "name": "Camera",
+  "icon": "📹",
+  "desc": "A live picture from an IP camera (RTSP), 5 frames a second by default (1 to 10). Add the camera in Settings › General › Cameras; the computer pulls it with ffmpeg, and its address stays there.",
+  "w": 4,
+  "h": 3,
+  "minW": 2,
+  "minH": 2,
+  "options": [
+   {
+    "key": "camera",
+    "label": "Camera",
+    "type": "camera",
+    "default": ""
+   },
+   {
+    "key": "fit",
+    "label": "Fit",
+    "type": "select",
+    "default": "cover",
+    "choices": [
+     [
+      "cover",
+      "Fill"
+     ],
+     [
+      "contain",
+      "Whole picture"
+     ]
+    ]
+   },
+   {
+    "key": "caption",
+    "label": "Caption (empty = none)",
+    "type": "text",
+    "default": ""
+   }
+  ]
+ },
+ {
+  "type": "rules",
+  "category": "Computer",
+  "name": "Rules",
+  "icon": "⚡",
+  "desc": "Your automation rules: which ones hold right now, and a button to pause them all for an hour.",
+  "w": 4,
+  "h": 4,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "text",
+    "default": "Rules"
+   }
+  ]
+ },
+ {
+  "type": "stack",
+  "category": "Layout",
+  "name": "Smart Stack",
+  "icon": "🗂️",
+  "desc": "Cycle through multiple widgets in a single slot like iOS Smart Stack.",
+  "w": 6,
+  "h": 4,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "widgets",
+    "label": "Widgets in stack",
+    "type": "stack-widgets",
+    "default": [
+     {
+      "type": "clock",
+      "enabled": true
+     },
+     {
+      "type": "weather",
+      "enabled": true
+     },
+     {
+      "type": "media",
+      "enabled": true
+     }
+    ]
+   },
+   {
+    "key": "interval",
+    "label": "Rotation interval in seconds (0 = only when swiped)",
+    "type": "number",
+    "default": 10,
+    "min": 0,
+    "max": 600
+   },
+   {
+    "key": "showDots",
+    "label": "Indicator dots",
+    "type": "bool",
+    "default": true
+   }
+  ]
+ },
+ {
+  "type": "links",
+  "category": "Server",
+  "name": "Service links",
+  "icon": "🔗",
+  "desc": "Buttons that open the server's web pages (Dockge, Uptime Kuma, Home Assistant ...) in the phone's browser.",
+  "w": 12,
+  "h": 3,
+  "minW": 3,
+  "minH": 2,
+  "options": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "columns",
+    "label": "Columns",
+    "type": "number",
+    "default": 3,
+    "min": 1,
+    "max": 6
+   }
+  ]
+ }
+]

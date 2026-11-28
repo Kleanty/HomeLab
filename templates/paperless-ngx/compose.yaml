@@ -1,0 +1,26 @@
+# Document archive (scan, OCR, search). SQLite is used: enough for a home archive and covered by the consistent database backup.
+# Put files to import into /srv/homelab/data/paperless/consume.
+services:
+  paperless:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    container_name: paperless
+    restart: unless-stopped
+    depends_on: [broker]
+    ports: ["0.0.0.0:8010:8000"]
+    environment:
+      TZ: ${TZ}
+      PAPERLESS_TIME_ZONE: ${TZ}
+      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_URL: http://${SERVER_IP}:8010
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY}
+      PAPERLESS_ADMIN_USER: ${PAPERLESS_ADMIN_USER}
+      PAPERLESS_ADMIN_PASSWORD: ${PAPERLESS_ADMIN_PASSWORD}
+    volumes:
+      - ${APPDATA}/paperless/data:/usr/src/paperless/data
+      - ${DATA}/paperless/media:/usr/src/paperless/media
+      - ${DATA}/paperless/consume:/usr/src/paperless/consume
+      - ${DATA}/paperless/export:/usr/src/paperless/export
+  broker:
+    image: redis:7-alpine
+    container_name: paperless-broker
+    restart: unless-stopped
